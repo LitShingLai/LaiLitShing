@@ -304,6 +304,7 @@
 
     .project-links {
       display: flex;
+      flex-wrap: wrap;
       gap: 1rem;
       padding-top: 1rem;
       border-top: 1px solid var(--border-color);
@@ -451,6 +452,10 @@
           <span class="zh">瀏覽作品集</span>
           <span class="en">View Projects</span>
         </a>
+        <a href="https://drive.google.com/drive/folders/1YlTpOPBXClkx7m1d6Grw7hAPyiJzN2nC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <span class="zh">遊戲檔案庫 (Google Drive) ↗</span>
+          <span class="en">Game Builds (Google Drive) ↗</span>
+        </a>
         <a href="mailto:litshing.lai@gmail.com" class="btn-secondary">
           <span class="zh">聯絡我 (Email)</span>
           <span class="en">Contact Me</span>
@@ -468,10 +473,11 @@
       <div class="projects-grid">
         <!-- 專案 1：瑞士駐香港總領事館瀏覽器遊戲 -->
         <article class="project-card">
-          <!-- 如需加入遊戲截圖或 GIF，請將下方文字替換為：<img src="你的圖片檔名.gif" alt="Swiss Consulate Browser Game"> -->
+          <!-- 圖片路徑設定範例：將圖片放入 GitHub 的 images 資料夾後，取消下方 img 標籤的註解即可 -->
           <div class="project-media">
-            <span class="zh">[ 專案實機畫面 / GIF 預留區 ]</span>
-            <span class="en">[ Gameplay Screenshot / GIF Placeholder ]</span>
+            <!-- <img src="images/swiss-game.png" alt="Swiss Consulate Browser Game"> -->
+            <span class="zh">[ 圖片路徑預留：images/swiss-game.png ]</span>
+            <span class="en">[ Image Path: images/swiss-game.png ]</span>
           </div>
           <div class="project-content">
             <div class="project-meta">
@@ -503,15 +509,10 @@
               <span class="tag">Web Game</span>
               <span class="tag">Cross-Platform</span>
             </div>
-            <!-- 請將下方 href="#" 替換為你的實際試玩或 GitHub 網址 -->
             <div class="project-links">
-              <a href="#" target="_blank">
-                <span class="zh">線上試玩 (Demo) ↗</span>
-                <span class="en">Live Demo ↗</span>
-              </a>
-              <a href="#" target="_blank">
-                <span class="zh">專案說明 ↗</span>
-                <span class="en">Details ↗</span>
+              <a href="https://www.youtube.com/watch?v=Bob0j1VBY6M" target="_blank" rel="noopener noreferrer">
+                <span class="zh">觀看作品影片 ↗</span>
+                <span class="en">Watch the video ↗</span>
               </a>
             </div>
           </div>
@@ -519,10 +520,10 @@
 
         <!-- 專案 2：AI 球類同屏多人遊戲 -->
         <article class="project-card">
-          <!-- 如需加入遊戲截圖或 GIF，請將下方文字替換為：<img src="你的圖片檔名.gif" alt="AI Ball Multiplayer Game"> -->
           <div class="project-media">
-            <span class="zh">[ 專案實機畫面 / GIF 預留區 ]</span>
-            <span class="en">[ Gameplay Screenshot / GIF Placeholder ]</span>
+            <!-- <img src="images/ai-ball.png" alt="AI Ball Multiplayer Game"> -->
+            <span class="zh">[ 圖片路徑預留：images/ai-ball.png ]</span>
+            <span class="en">[ Image Path: images/ai-ball.png ]</span>
           </div>
           <div class="project-content">
             <div class="project-meta">
@@ -530,7 +531,7 @@
               <span class="en">AI Interactive Application · 2024 – 2025</span>
             </div>
             <h3 class="project-title">
-              <span class="zh">AI 球類同屏多人遊戲</span>
+              <span class="zh">AI 球類同屏多人遊戲 (Ball Game With AI)</span>
               <span class="en">AI Ball Local Multiplayer Game</span>
             </h3>
             <p class="project-desc">
@@ -554,15 +555,55 @@
               <span class="tag">Game AI</span>
               <span class="tag">Multiplayer</span>
             </div>
-            <!-- 請將下方 href="#" 替換為你的實際 GitHub 或影片網址 -->
             <div class="project-links">
-              <a href="#" target="_blank">
-                <span class="zh">原始碼 (GitHub) ↗</span>
-                <span class="en">Source Code ↗</span>
+              <a href="https://drive.google.com/drive/folders/1YlTpOPBXClkx7m1d6Grw7hAPyiJzN2nC?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <span class="zh">下載遊戲包 (Google Drive) ↗</span>
+                <span class="en">Download Build (Google Drive) ↗</span>
               </a>
-              <a href="#" target="_blank">
-                <span class="zh">實機影片 (Video) ↗</span>
-                <span class="en">Gameplay Video ↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 專案 3：AI 貪食蛇 (實時 AI 內容生成系統) -->
+        <article class="project-card">
+          <div class="project-media">
+            <!-- <img src="images/ai-snake.png" alt="AI Snake Game"> -->
+            <span class="zh">[ 圖片路徑預留：images/ai-snake.png ]</span>
+            <span class="en">[ Image Path: images/ai-snake.png ]</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta">
+              <span class="zh">實時 AI 內容生成系統 · 2026</span>
+              <span class="en">Real-Time AI Content Generation · 2026</span>
+            </div>
+            <h3 class="project-title">
+              <span class="zh">AI 貪食蛇 (AI Snake)</span>
+              <span class="en">AI Snake — Infinite AI-Generated Rules</span>
+            </h3>
+            <p class="project-desc">
+              <span class="zh">利用生成式 AI 與本地 AI 模型（Ollama），將經典貪食蛇遊戲轉化為能夠在運行期間無限生成新規則與動態內容的實驗性遊戲。</span>
+              <span class="en">By leveraging AI and local AI models (Ollama), transformed the classic game of Snake into an interactive experience with infinitely generated rules and dynamic content.</span>
+            </p>
+            <ul class="project-highlights">
+              <li>
+                <span class="zh">整合本地端大型語言模型，於遊戲進行中即時生成並解析動態規則與關卡變化。</span>
+                <span class="en">Integrated local LLM inference to dynamically generate and parse game rules at runtime.</span>
+              </li>
+              <li>
+                <span class="zh">針對推理延遲與輸出格式進行容錯優化，確保即時遊玩流暢度。</span>
+                <span class="en">Optimized inference latency and output parsing to maintain smooth real-time gameplay.</span>
+              </li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Local AI / Ollama</span>
+              <span class="tag">Generative AI</span>
+              <span class="tag">Dynamic Rules</span>
+              <span class="tag">Game Design</span>
+            </div>
+            <div class="project-links">
+              <a href="https://www.youtube.com/watch?v=vyu-r39soDY" target="_blank" rel="noopener noreferrer">
+                <span class="zh">觀看實機影片 (YouTube) ↗</span>
+                <span class="en">Watch Gameplay (YouTube) ↗</span>
               </a>
             </div>
           </div>
@@ -644,8 +685,9 @@
       <span>·</span>
       <a href="tel:+85268740602">+852 6874 0602</a>
       <span>·</span>
-      <!-- 請將下方 href 替換為你的 GitHub 主頁連結 -->
-      <a href="https://github.com/" target="_blank">GitHub</a>
+      <a href="https://drive.google.com/drive/folders/1YlTpOPBXClkx7m1d6Grw7hAPyiJzN2nC?usp=sharing" target="_blank" rel="noopener noreferrer">Google Drive Portfolio</a>
+      <span>·</span>
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <p>© 2027 Lai Lit Shing. Built with HTML & CSS.</p>
   </footer>
