@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lai Lit Shing | Game & Interactive Developer Portfolio</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --surface-color: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-color: #0d9488;
+      --accent-hover: #0f766e;
+      --border-color: #e2e8f0;
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 中英雙語切換控制 */
+    body.lang-en .zh { display: none !important; }
+    body.lang-zh .en { display: none !important; }
+
+    /* 頂部導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+    }
+
+    .lang-btn {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    /* 主要內容區塊 */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* 個人簡介 Hero */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .hero .subtitle {
+      font-size: 1.2rem;
+      color: var(--accent-color);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-color);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-secondary);
+    }
+
+    /* 區塊標題 */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* 作品集網格與卡片 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+
+    .project-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    .project-media {
+      width: 100%;
+      height: 200px;
+      background-color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-meta {
+      font-size: 0.82rem;
+      color: var(--accent-color);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .project-highlights {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      padding-left: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-highlights li {
+      margin-bottom: 0.4rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .project-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* 技能區塊 */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-box {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .skill-box h3 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .skill-box p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* 學歷區塊 */
+    .edu-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .edu-period {
+      color: var(--accent-color);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .edu-school {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* 頁尾聯絡資訊 */
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .contact-links a {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-links a:hover {
+      color: var(--accent-color);
+    }
+  </style>
+</head>
+<body class="lang-zh">
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Lai Lit Shing</a>
+      <nav class="nav-links">
+        <a href="#projects">
+          <span class="zh">精選作品</span>
+          <span class="en">Projects</span>
+        </a>
+        <a href="#skills">
+          <span class="zh">專業技能</span>
+          <span class="en">Skills</span>
+        </a>
+        <a href="#education">
+          <span class="zh">學歷背景</span>
+          <span class="en">Education</span>
+        </a>
+        <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">EN / 中</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 個人簡介 Hero -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="zh">Hong Kong · 遊戲與互動應用開發</span>
+        <span class="en">Hong Kong · Game & Interactive Developer</span>
+      </div>
+      <h1>
+        <span class="zh">賴列誠 Lai Lit Shing</span>
+        <span class="en">Lai Lit Shing</span>
+      </h1>
+      <div class="subtitle">
+        <span class="zh">網頁遊戲開發 · Unity 互動設計 · AI 應用整合</span>
+        <span class="en">Web Game Development · Unity Interactive Design · AI Integration</span>
+      </div>
+      <p>
+        <span class="zh">具備數碼媒體與資訊科技背景，熟悉 HTML、CSS、JavaScript、C# 與 Unity 開發。曾為瑞士駐香港總領事館開發瀏覽器遊戲，專注於流暢的跨平台互動體驗與實用技術解決方案。</span>
+        <span class="en">Digital Media and IT graduate proficient in HTML, CSS, JavaScript, C#, and Unity. Experienced in developing browser games for the Consulate General of Switzerland in Hong Kong, focusing on smooth cross-platform experiences and practical problem-solving.</span>
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">
+          <span class="zh">瀏覽作品集</span>
+          <span class="en">View Projects</span>
+        </a>
+        <a href="mailto:litshing.lai@gmail.com" class="btn-secondary">
+          <span class="zh">聯絡我 (Email)</span>
+          <span class="en">Contact Me</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 作品集展示區 -->
+    <section id="projects">
+      <h2 class="section-title">
+        <span class="zh">精選開發作品</span>
+        <span class="en">Featured Projects</span>
+      </h2>
+
+      <div class="projects-grid">
+        <!-- 專案 1：瑞士駐香港總領事館瀏覽器遊戲 -->
+        <article class="project-card">
+          <!-- 如需加入遊戲截圖或 GIF，請將下方文字替換為：<img src="你的圖片檔名.gif" alt="Swiss Consulate Browser Game"> -->
+          <div class="project-media">
+            <span class="zh">[ 專案實機畫面 / GIF 預留區 ]</span>
+            <span class="en">[ Gameplay Screenshot / GIF Placeholder ]</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta">
+              <span class="zh">機構合作專案 · Jul – Oct 2024</span>
+              <span class="en">Client Project · Jul – Oct 2024</span>
+            </div>
+            <h3 class="project-title">
+              <span class="zh">瑞士駐香港總領事館 — 網頁互動遊戲</span>
+              <span class="en">Browser Game — Consulate General of Switzerland in HK</span>
+            </h3>
+            <p class="project-desc">
+              <span class="zh">為瑞士駐香港總領事館設計並開發的跨平台瀏覽器互動遊戲，針對不同裝置進行操作與渲染優化，確保活動期間穩定流暢運行。</span>
+              <span class="en">Designed and deployed an interactive browser game for the Consulate General of Switzerland in Hong Kong, optimized for cross-platform compatibility and smooth performance.</span>
+            </p>
+            <ul class="project-highlights">
+              <li>
+                <span class="zh">使用原生 HTML、CSS 與 JavaScript 建構核心遊戲循環與互動介面。</span>
+                <span class="en">Built core gameplay loop and responsive UI using HTML, CSS, and JavaScript.</span>
+              </li>
+              <li>
+                <span class="zh">與領事館團隊直接對接技術需求，執行全面跨瀏覽器測試與除錯。</span>
+                <span class="en">Collaborated with consulate staff on requirements, testing, and debugging for stable launch.</span>
+              </li>
+            </ul>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Web Game</span>
+              <span class="tag">Cross-Platform</span>
+            </div>
+            <!-- 請將下方 href="#" 替換為你的實際試玩或 GitHub 網址 -->
+            <div class="project-links">
+              <a href="#" target="_blank">
+                <span class="zh">線上試玩 (Demo) ↗</span>
+                <span class="en">Live Demo ↗</span>
+              </a>
+              <a href="#" target="_blank">
+                <span class="zh">專案說明 ↗</span>
+                <span class="en">Details ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 專案 2：AI 球類同屏多人遊戲 -->
+        <article class="project-card">
+          <!-- 如需加入遊戲截圖或 GIF，請將下方文字替換為：<img src="你的圖片檔名.gif" alt="AI Ball Multiplayer Game"> -->
+          <div class="project-media">
+            <span class="zh">[ 專案實機畫面 / GIF 預留區 ]</span>
+            <span class="en">[ Gameplay Screenshot / GIF Placeholder ]</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta">
+              <span class="zh">AI 互動應用程式 · 2024 – 2025</span>
+              <span class="en">AI Interactive Application · 2024 – 2025</span>
+            </div>
+            <h3 class="project-title">
+              <span class="zh">AI 球類同屏多人遊戲</span>
+              <span class="en">AI Ball Local Multiplayer Game</span>
+            </h3>
+            <p class="project-desc">
+              <span class="zh">結合遊戲 AI 行為決策與自動化工作流程的同屏多人互動遊戲，專注於提升 AI 對手反應準確率與遊戲狀態異常處理。</span>
+              <span class="en">A local multiplayer ball game integrating game AI decision logic and automated workflows, focusing on AI responsiveness and robust exception handling.</span>
+            </p>
+            <ul class="project-highlights">
+              <li>
+                <span class="zh">運用 C#、Python 與 HTML/CSS 開發遊戲核心物理碰撞與 AI 邏輯。</span>
+                <span class="en">Developed core game mechanics and AI logic using C#, Python, and HTML/CSS.</span>
+              </li>
+              <li>
+                <span class="zh">優化 AI 反應延遲與邊界異常處理，確保多人同屏遊玩的穩定性。</span>
+                <span class="en">Improved AI reaction accuracy and edge-case exception handling for reliable gameplay.</span>
+              </li>
+            </ul>
+            <div class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">Python</span>
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">Game AI</span>
+              <span class="tag">Multiplayer</span>
+            </div>
+            <!-- 請將下方 href="#" 替換為你的實際 GitHub 或影片網址 -->
+            <div class="project-links">
+              <a href="#" target="_blank">
+                <span class="zh">原始碼 (GitHub) ↗</span>
+                <span class="en">Source Code ↗</span>
+              </a>
+              <a href="#" target="_blank">
+                <span class="zh">實機影片 (Video) ↗</span>
+                <span class="en">Gameplay Video ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 日後新增其他專案時，請完整複製上方 <article class="project-card"> ... </article> 貼在此處並修改文字 -->
+
+      </div>
+    </section>
+
+    <!-- 專業技能 -->
+    <section id="skills">
+      <h2 class="section-title">
+        <span class="zh">技術與工具</span>
+        <span class="en">Skills & Tools</span>
+      </h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>
+            <span class="zh">遊戲與網頁開發</span>
+            <span class="en">Game & Web Development</span>
+          </h3>
+          <p>Unity, C#, HTML5, CSS3, JavaScript, Python</p>
+        </div>
+        <div class="skill-box">
+          <h3>
+            <span class="zh">AI 與自動化整合</span>
+            <span class="en">AI & Workflow Integration</span>
+          </h3>
+          <p>
+            <span class="zh">生成式 AI 整合、Ollama 本地模型應用、自動化腳本</span>
+            <span class="en">Generative AI Integration, Local LLM (Ollama), Automation</span>
+          </p>
+        </div>
+        <div class="skill-box">
+          <h3>
+            <span class="zh">系統環境與支援</span>
+            <span class="en">Systems & IT Support</span>
+          </h3>
+          <p>
+            <span class="zh">Windows / macOS 系統環境配置、軟硬件故障排除</span>
+            <span class="en">Windows / macOS Environments, Hardware & Software Troubleshooting</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 學歷背景 -->
+    <section id="education">
+      <h2 class="section-title">
+        <span class="zh">學歷背景</span>
+        <span class="en">Education</span>
+      </h2>
+      <div class="edu-item">
+        <div class="edu-header">
+          <span>BSc (Hons) in Digital Media</span>
+          <span class="edu-period">2025 – 2026</span>
+        </div>
+        <div class="edu-school">Hong Kong Design Institute (HKDI & UWE-SHAPE)</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-header">
+          <span>Higher Diploma in Games and Animation</span>
+          <span class="edu-period">2023 – 2025</span>
+        </div>
+        <div class="edu-school">Hong Kong Design Institute (HKDI)</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾聯絡資訊 -->
+  <footer>
+    <p>
+      <span class="zh">歡迎透過以下方式與我聯繫交流或洽談合作機會：</span>
+      <span class="en">Feel free to reach out for opportunities or collaboration:</span>
+    </p>
+    <div class="contact-links">
+      <a href="mailto:litshing.lai@gmail.com">litshing.lai@gmail.com</a>
+      <span>·</span>
+      <a href="tel:+85268740602">+852 6874 0602</a>
+      <span>·</span>
+      <!-- 請將下方 href 替換為你的 GitHub 主頁連結 -->
+      <a href="https://github.com/" target="_blank">GitHub</a>
+    </div>
+    <p>© 2027 Lai Lit Shing. Built with HTML & CSS.</p>
+  </footer>
+
+  <script>
+    function toggleLanguage() {
+      const body = document.body;
+      if (body.classList.contains('lang-zh')) {
+        body.classList.remove('lang-zh');
+        body.classList.add('lang-en');
+        document.documentElement.lang = 'en';
+      } else {
+        body.classList.remove('lang-en');
+        body.classList.add('lang-zh');
+        document.documentElement.lang = 'zh-Hant';
+      }
+    }
+  </script>
+</body>
+</html>
